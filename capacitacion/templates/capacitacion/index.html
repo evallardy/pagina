@@ -1,0 +1,398 @@
+{% extends 'capacitacion/base.html' %}
+
+{% block title %}Programas de Capacitación y Liderazgo{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, rgba(21, 101, 192, 0.95) 0%, rgba(13, 71, 161, 0.95) 100%),
+                    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        color: white;
+        padding: 100px 20px;
+        text-align: center;
+    }
+    
+    .hero h1 {
+        font-size: clamp(2em, 5vw, 3.5em);
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .hero p {
+        font-size: clamp(1em, 2.5vw, 1.3em);
+        margin-bottom: 30px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0.95;
+    }
+    
+    .hero-btn {
+        display: inline-block;
+        background: white;
+        color: #1565c0;
+        padding: 15px 40px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1em;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .hero-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    
+    /* Section Headers */
+    .section {
+        padding: 60px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    
+    .section-header h2 {
+        font-size: clamp(1.8em, 4vw, 2.5em);
+        color: #1565c0;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-header h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+    }
+    
+    .section-header p {
+        color: #666;
+        font-size: 1.1em;
+        max-width: 700px;
+        margin: 20px auto 0;
+    }
+    
+    /* Grid de Programas */
+    .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 35px;
+        margin-top: 40px;
+    }
+    
+    .program-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .program-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(21, 101, 192, 0.2);
+    }
+    
+    .program-image {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+    
+    .program-card:hover .program-image {
+        transform: scale(1.05);
+    }
+    
+    .program-content {
+        padding: 30px;
+    }
+    
+    .program-title {
+        font-size: 1.5em;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    
+    .program-description {
+        color: #666;
+        margin-bottom: 20px;
+        line-height: 1.7;
+        font-size: 0.95em;
+    }
+    
+    .program-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+    
+    .program-btn:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(21, 101, 192, 0.4);
+    }
+    
+    /* Características */
+    .features {
+        background: linear-gradient(135deg, rgba(21, 101, 192, 0.05) 0%, rgba(13, 71, 161, 0.05) 100%);
+        padding: 60px 20px;
+        margin-top: 60px;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .feature-item {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    
+    .feature-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+        font-size: 3em;
+        margin-bottom: 15px;
+    }
+    
+    .feature-item h3 {
+        color: #1565c0;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+    }
+    
+    .feature-item p {
+        color: #666;
+        font-size: 0.95em;
+    }
+    
+    /* No Content */
+    .no-content {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    
+    .no-content h3 {
+        color: #1565c0;
+        font-size: 2em;
+        margin-bottom: 15px;
+    }
+    
+    .no-content p {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero {
+            padding: 60px 20px;
+        }
+        
+        .programs-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .section {
+            padding: 40px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>¡Formación de Liderazgo y Gestión de Equipos!</h1>
+        <p>Desarrolla las competencias clave de tus directivos, gerentes y supervisores con nuestros programas especializados de capacitación empresarial</p>
+        <a href="#programas" class="hero-btn">Conoce Nuestros Programas</a>
+    </div>
+</section>
+
+<!-- Características -->
+<section class="features">
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <h3>Enfoque Práctico</h3>
+            <p>Sesiones 80% prácticas con casos reales de negocio</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">👥</div>
+            <h3>Expertos Certificados</h3>
+            <p>Instructores con amplia experiencia empresarial</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <h3>Resultados Medibles</h3>
+            <p>Evaluaciones y reportes consultivos continuos</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <h3>Modalidad Flexible</h3>
+            <p>Presencial, virtual o híbrido según tus necesidades</p>
+        </div>
+    </div>
+</section>
+
+<!-- Programas Section -->
+<section id="programas" class="section">
+    <div class="section-header">
+        <h2>Nuestros Programas de Capacitación</h2>
+        <p>Alternativas ideales para fortalecer las competencias clave de tu organización</p>
+    </div>
+    
+    {% if contenidos %}
+        <div class="programs-grid">
+            {% for contenido in contenidos %}
+            <div class="program-card">
+                <img src="{{ contenido.imagen.url }}" alt="{{ contenido.titulo }}" class="program-image">
+                <div class="program-content">
+                    <h3 class="program-title">{{ contenido.titulo }}</h3>
+                    <p class="program-description">{{ contenido.texto_corto }}</p>
+                    <a href="{% url 'capacitacion:detalle' contenido.pk %}" class="program-btn">Ver Detalles →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-content">
+            <h3>📚 Próximamente...</h3>
+            <p>Estamos preparando increíbles programas de capacitación para ti</p>
+            <p>Accede al panel de administración para comenzar a agregar contenido</p>
+            <br>
+            <a href="/admin/" class="program-btn">Ir al Panel de Administración</a>
+        </div>
+    {% endif %}
+</section>
+
+<!-- Ubicaciones Section -->
+{% if ubicaciones %}
+<section id="ubicaciones" class="section">
+    <div class="section-header">
+        <h2>Nuestras Ubicaciones</h2>
+        <p>Encuéntranos en nuestras oficinas. Haz clic en una ubicación para ver el mapa</p>
+    </div>
+    
+    <div class="programs-grid" style="margin-bottom: 40px;">
+        {% for ubicacion in ubicaciones %}
+        <div class="program-card" style="cursor: pointer;" onclick="mostrarMapa({{ ubicacion.latitud }}, {{ ubicacion.longitud }}, '{{ ubicacion.nombre|escapejs }}', '{{ ubicacion.direccion|escapejs }}')">
+            <div class="program-content">
+                <h3 class="program-title">📍 {{ ubicacion.nombre }}</h3>
+                <p class="program-description">
+                    <strong>{{ ubicacion.ciudad }}, {{ ubicacion.pais }}</strong><br>
+                    {{ ubicacion.direccion|truncatewords:15 }}<br>
+                    {% if ubicacion.telefono %}📞 {{ ubicacion.telefono }}<br>{% endif %}
+                    {% if ubicacion.email %}📧 {{ ubicacion.email }}{% endif %}
+                </p>
+                <span class="program-btn">Ver en el Mapa →</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Mapa -->
+    <div id="mapContainer" style="display: none; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 id="mapTitle" style="color: #1565c0; margin: 0;">Ubicación</h3>
+            <button onclick="cerrarMapa()" style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">✕ Cerrar</button>
+        </div>
+        <p id="mapAddress" style="color: #666; margin-bottom: 20px;"></p>
+        <div id="map" style="height: 450px; width: 100%; border-radius: 10px;"></div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="section" style="background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); color: white; text-align: center; padding: 80px 20px; border-radius: 15px; margin: 60px 20px;">
+    <h2 style="color: white; font-size: 2.5em; margin-bottom: 20px;">¿Listo para transformar tu organización?</h2>
+    <p style="font-size: 1.2em; margin-bottom: 30px; opacity: 0.95;">Contáctanos y diseñaremos un programa a la medida de tus necesidades</p>
+    <a href="#contacto" class="hero-btn">Solicita Información</a>
+</section>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+let mapa = null;
+
+function mostrarMapa(lat, lng, nombre, direccion) {
+    const mapContainer = document.getElementById('mapContainer');
+    const mapTitle = document.getElementById('mapTitle');
+    const mapAddress = document.getElementById('mapAddress');
+    
+    mapTitle.textContent = nombre;
+    mapAddress.textContent = direccion;
+    mapContainer.style.display = 'block';
+    
+    // Scroll hacia el mapa
+    mapContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Destruir mapa anterior si existe
+    if (mapa) {
+        mapa.remove();
+    }
+    
+    // Crear nuevo mapa
+    setTimeout(() => {
+        mapa = L.map('map').setView([lat, lng], 15);
+        
+        // Agregar capa de tiles (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(mapa);
+        
+        // Agregar marcador
+        const marker = L.marker([lat, lng]).addTo(mapa);
+        marker.bindPopup(`<b>${nombre}</b><br>${direccion}`).openPopup();
+    }, 300);
+}
+
+function cerrarMapa() {
+    document.getElementById('mapContainer').style.display = 'none';
+    if (mapa) {
+        mapa.remove();
+        mapa = null;
+    }
+}
+</script>
+{% endblock %}

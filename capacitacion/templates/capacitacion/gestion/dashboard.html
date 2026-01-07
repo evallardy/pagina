@@ -1,0 +1,75 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+
+{% block title %}Dashboard - Panel de Gestión{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="icon">📚</div>
+        <h3>{{ total_contenidos }}</h3>
+        <p>Total Contenidos</p>
+    </div>
+    <div class="stat-card">
+        <div class="icon">✅</div>
+        <h3>{{ contenidos_activos }}</h3>
+        <p>Contenidos Activos</p>
+    </div>
+    <div class="stat-card">
+        <div class="icon">✉️</div>
+        <h3>{{ mensajes_nuevos }}</h3>
+        <p>Mensajes Nuevos</p>
+    </div>
+    <div class="stat-card">
+        <div class="icon">📍</div>
+        <h3>{{ total_ubicaciones }}</h3>
+        <p>Ubicaciones</p>
+    </div>
+    <div class="stat-card">
+        <div class="icon">📱</div>
+        <h3>{{ redes_sociales }}</h3>
+        <p>Redes Sociales</p>
+    </div>
+</div>
+
+<h2 style="margin-top: 30px; margin-bottom: 20px; color: #1565c0;">Contenidos Recientes</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Texto Corto</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for contenido in contenidos_recientes %}
+        <tr>
+            <td><strong>{{ contenido.titulo }}</strong></td>
+            <td>{{ contenido.texto_corto|truncatewords:10 }}</td>
+            <td>
+                {% if contenido.activo %}
+                    <span style="color: #28a745; font-weight: 600;">✓ Activo</span>
+                {% else %}
+                    <span style="color: #dc3545;">✗ Inactivo</span>
+                {% endif %}
+            </td>
+            <td>{{ contenido.fecha_creacion|date:"d/m/Y" }}</td>
+            <td>
+                <a href="{% url 'capacitacion:contenido_editar' contenido.pk %}" class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9em;">Editar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center; color: #999;">No hay contenidos aún</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'capacitacion:contenido_crear' %}" class="btn btn-primary">+ Agregar Nuevo Contenido</a>
+    <a href="{% url 'capacitacion:gestion_contenidos' %}" class="btn btn-secondary">Ver Todos los Contenidos</a>
+</div>
+{% endblock %}

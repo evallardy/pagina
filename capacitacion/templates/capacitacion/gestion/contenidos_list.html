@@ -1,0 +1,53 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+
+{% block title %}Gestión de Contenidos{% endblock %}
+{% block page_title %}Contenidos de Capacitación{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'capacitacion:contenido_crear' %}" class="btn btn-primary">+ Agregar Nuevo Contenido</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Título</th>
+            <th>Texto Corto</th>
+            <th>Orden</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for contenido in contenidos %}
+        <tr>
+            <td><img src="{{ contenido.imagen.url }}" alt="{{ contenido.titulo }}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;"></td>
+            <td><strong>{{ contenido.titulo }}</strong></td>
+            <td>{{ contenido.texto_corto|truncatewords:8 }}</td>
+            <td>{{ contenido.orden }}</td>
+            <td>
+                {% if contenido.activo %}
+                    <span style="color: #28a745; font-weight: 600;">✓ Activo</span>
+                {% else %}
+                    <span style="color: #dc3545;">✗ Inactivo</span>
+                {% endif %}
+            </td>
+            <td>{{ contenido.fecha_creacion|date:"d/m/Y" }}</td>
+            <td>
+                <a href="{% url 'capacitacion:contenido_editar' contenido.pk %}" class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9em; margin-right: 5px;">Editar</a>
+                <a href="{% url 'capacitacion:contenido_eliminar' contenido.pk %}" class="btn btn-danger" style="padding: 5px 15px; font-size: 0.9em;">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center; color: #999; padding: 40px;">
+                <div style="font-size: 3em; margin-bottom: 15px;">📚</div>
+                <p>No hay contenidos aún. ¡Crea el primero!</p>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

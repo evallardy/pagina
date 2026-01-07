@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portal de Capacitación{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #1565c0;
+            text-decoration: none;
+        }
+        
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 16px;
+        }
+        
+        nav a:hover {
+            color: #1565c0;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: transform 0.3s;
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #667eea;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a:hover {
+            color: #1565c0;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+            
+            nav.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="{% url 'capacitacion:index' %}" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                {% if configuracion and configuracion.logo %}
+                    <img src="{{ configuracion.logo.url }}" alt="Logo" style="height: 40px; vertical-align: middle;">
+                {% else %}
+                    🎓
+                {% endif %}
+                <span>{% if configuracion %}{{ configuracion.nombre_sitio }}{% else %}CapacitaciónPro{% endif %}</span>
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav id="mainNav">
+                <a href="{% url 'capacitacion:index' %}">Inicio</a>
+                <a href="#programas">Programas</a>
+                <a href="#ubicaciones">Ubicaciones</a>
+                <a href="#contacto">Contacto</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'capacitacion:dashboard' %}" class="btn-admin">Panel de Gestión</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn-admin">Iniciar Sesión</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    
+    {% block content %}{% endblock %}
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 style="color: #1565c0;">Sobre Nosotros</h3>
+                <p>{% if configuracion %}{{ configuracion.descripcion|default:"Somos líderes en capacitación empresarial, comprometidos con el desarrollo profesional y el crecimiento de tu organización." }}{% else %}Somos líderes en capacitación empresarial{% endif %}</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                {% if configuracion %}
+                <p>📧 {{ configuracion.email_contacto }}</p>
+                <p>📞 {{ configuracion.telefono }}</p>
+                {% if configuracion.direccion %}<p>📍 {{ configuracion.direccion|truncatewords:10 }}</p>{% endif %}
+                {% else %}
+                <p>📧 contacto@capacitacionpro.com</p>
+                <p>📞 (+52) 55 1234 5678</p>
+                {% endif %}
+            </div>
+            <div class="footer-section">
+                <h3>Ubicaciones</h3>
+                {% if ubicaciones %}
+                    {% for ubicacion in ubicaciones|slice:":3" %}
+                    <p>📍 {{ ubicacion.ciudad }}, {{ ubicacion.pais }}</p>
+                    {% endfor %}
+                {% else %}
+                <p>📍 Ciudad de México, México</p>
+                {% endif %}
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                {% if redes_sociales %}
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    {% for red in redes_sociales %}
+                    <a href="{{ red.url }}" target="_blank" style="font-size:1.5em;">
+                        {% if red.nombre == 'facebook' %}📘
+                        {% elif red.nombre == 'instagram' %}📷
+                        {% elif red.nombre == 'linkedin' %}💼
+                        {% elif red.nombre == 'twitter' %}🐦
+                        {% elif red.nombre == 'youtube' %}📹
+                        {% elif red.nombre == 'whatsapp' %}💬
+                        {% else %}🔗{% endif %}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>Facebook | Instagram | LinkedIn</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 {% if configuracion %}{{ configuracion.nombre_sitio }}{% else %}CapacitaciónPro{% endif %} - Todos los derechos reservados</p>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

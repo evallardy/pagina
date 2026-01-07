@@ -1,0 +1,25 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+{% block title %}Redes Sociales{% endblock %}
+{% block page_title %}Redes Sociales{% endblock %}
+{% block content %}
+<div style="margin-bottom: 20px;"><a href="{% url 'capacitacion:red_social_crear' %}" class="btn btn-primary">+ Agregar Red Social</a></div>
+<table class="table">
+    <thead><tr><th>Red Social</th><th>URL</th><th>Orden</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+        {% for red in redes %}
+        <tr>
+            <td><strong>{{ red.get_nombre_display }}</strong></td>
+            <td><a href="{{ red.url }}" target="_blank">{{ red.url|truncatechars:40 }}</a></td>
+            <td>{{ red.orden }}</td>
+            <td>{% if red.activo %}<span style="color: #28a745;">✓ Activo</span>{% else %}<span style="color: #dc3545;">✗ Inactivo</span>{% endif %}</td>
+            <td>
+                <a href="{% url 'capacitacion:red_social_editar' red.pk %}" class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9em; margin-right: 5px;">Editar</a>
+                <a href="{% url 'capacitacion:red_social_eliminar' red.pk %}" class="btn btn-danger" style="padding: 5px 15px; font-size: 0.9em;">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align: center; color: #999; padding: 40px;"><div style="font-size: 3em; margin-bottom: 15px;">📱</div><p>No hay redes sociales configuradas</p></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

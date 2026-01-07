@@ -1,0 +1,279 @@
+{% extends 'capacitacion/base.html' %}
+
+{% block title %}{{ contenido.titulo }} - Detalle{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detalle-hero {
+        background: linear-gradient(135deg, rgba(21, 101, 192, 0.95) 0%, rgba(13, 71, 161, 0.95) 100%);
+        color: white;
+        padding: 60px 20px 40px;
+        text-align: center;
+    }
+    
+    .detalle-hero h1 {
+        font-size: clamp(2em, 4vw, 3em);
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .breadcrumb {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        font-size: 0.9em;
+    }
+    
+    .breadcrumb a {
+        color: rgba(255,255,255,0.8);
+        text-decoration: none;
+        margin-right: 10px;
+    }
+    
+    .breadcrumb a:hover {
+        color: white;
+    }
+    
+    .detalle-container {
+        max-width: 1200px;
+        margin: -40px auto 60px;
+        padding: 0 20px;
+    }
+    
+    .detalle-main {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .detalle-imagen-container {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+    }
+    
+    .detalle-imagen {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .detalle-content {
+        padding: 50px;
+    }
+    
+    .detalle-texto-corto {
+        background: linear-gradient(135deg, rgba(21, 101, 192, 0.1) 0%, rgba(13, 71, 161, 0.1) 100%);
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 40px;
+        border-left: 5px solid #1565c0;
+    }
+    
+    .detalle-texto-corto h3 {
+        color: #1565c0;
+        margin-bottom: 12px;
+        font-size: 1.3em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .detalle-texto-corto p {
+        color: #444;
+        font-size: 1.05em;
+        line-height: 1.7;
+    }
+    
+    .detalle-texto-largo {
+        line-height: 1.9;
+        font-size: 1.05em;
+        color: #444;
+        margin-bottom: 40px;
+    }
+    
+    .detalle-texto-largo h3 {
+        color: #1565c0;
+        margin-bottom: 25px;
+        font-size: 1.8em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .detalle-texto-largo p {
+        margin-bottom: 20px;
+        text-align: justify;
+    }
+    
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+        color: white;
+        padding: 14px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: 500;
+        box-shadow: 0 4px 15px rgba(21, 101, 192, 0.3);
+    }
+    
+    .btn-back:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(21, 101, 192, 0.4);
+    }
+    
+    .metadata {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        padding-top: 25px;
+        border-top: 2px solid #f0f0f0;
+        color: #999;
+        font-size: 0.9em;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .metadata span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .action-buttons {
+        text-align: center;
+        margin-top: 40px;
+        padding: 30px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        border-radius: 10px;
+    }
+    
+    .action-buttons h4 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.3em;
+    }
+    
+    .btn-contacto {
+        display: inline-block;
+        background: white;
+        color: #667eea;
+        padding: 12px 30px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 500;
+        border: 2px solid #667eea;
+        transition: all 0.3s;
+        margin: 0 10px;
+    }
+    
+    .btn-contacto:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .detalle-hero {
+            padding: 40px 20px 30px;
+        }
+        
+        .detalle-imagen-container {
+            height: 300px;
+        }
+        
+        .detalle-content {
+            padding: 30px 20px;
+        }
+        
+        .detalle-texto-corto,
+        .detalle-texto-largo {
+            padding: 20px;
+        }
+        
+        .metadata {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .action-buttons {
+            padding: 20px;
+        }
+        
+        .btn-contacto {
+            display: block;
+            margin: 10px 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero del Detalle -->
+<section class="detalle-hero">
+    <div class="breadcrumb">
+        <a href="{% url 'capacitacion:index' %}">← Inicio</a> / {{ contenido.titulo }}
+    </div>
+    <h1>{{ contenido.titulo }}</h1>
+</section>
+
+<!-- Contenido Principal -->
+<div class="detalle-container">
+    <div class="detalle-main">
+        <div class="detalle-imagen-container">
+            <img src="{{ contenido.imagen.url }}" alt="{{ contenido.titulo }}" class="detalle-imagen">
+        </div>
+        
+        <div class="detalle-content">
+            <!-- Resumen -->
+            <div class="detalle-texto-corto">
+                <h3>📋 Resumen del Programa</h3>
+                <p>{{ contenido.texto_corto }}</p>
+            </div>
+            
+            <!-- Descripción Completa -->
+            <div class="detalle-texto-largo">
+                <h3>📖 Descripción Completa</h3>
+                {{ contenido.texto_largo|linebreaks }}
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="action-buttons">
+                <h4>¿Interesado en este programa?</h4>
+                <a href="#contacto" class="btn-contacto">Solicitar Información</a>
+                <a href="{% url 'capacitacion:index' %}" class="btn-contacto">Ver Más Programas</a>
+            </div>
+            
+            <!-- Botón Volver -->
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="{% url 'capacitacion:index' %}" class="btn-back">
+                    <span>←</span>
+                    <span>Volver al Listado</span>
+                </a>
+            </div>
+            
+            <!-- Metadata -->
+            <div class="metadata">
+                <span>
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1z"/>
+                        <path d="M8 3.5a.5.5 0 0 1 .5.5v4l3 1.5a.5.5 0 1 1-.5.866l-3.5-2A.5.5 0 0 1 7 8V4a.5.5 0 0 1 .5-.5z"/>
+                    </svg>
+                    Publicado: {{ contenido.fecha_creacion|date:"d/m/Y" }}
+                </span>
+                <span>
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z"/>
+                    </svg>
+                    Actualizado: {{ contenido.fecha_modificacion|date:"d/m/Y H:i" }}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

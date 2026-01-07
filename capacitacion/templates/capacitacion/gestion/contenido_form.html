@@ -1,0 +1,75 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+
+{% block title %}{% if object %}Editar{% else %}Crear{% endif %} Contenido{% endblock %}
+{% block page_title %}{% if object %}Editar{% else %}Nuevo{% endif %} Contenido{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.titulo.id_for_label }}">{{ form.titulo.label }}</label>
+        {{ form.titulo }}
+        {% if form.titulo.errors %}
+            <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.titulo.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.imagen.id_for_label }}">{{ form.imagen.label }}</label>
+        {{ form.imagen }}
+        {% if object and object.imagen %}
+            <div style="margin-top: 10px;">
+                <img src="{{ object.imagen.url }}" alt="Imagen actual" style="max-width: 200px; border-radius: 8px;">
+                <p style="font-size: 0.9em; color: #999; margin-top: 5px;">Imagen actual</p>
+            </div>
+        {% endif %}
+        {% if form.imagen.errors %}
+            <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.imagen.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.texto_corto.id_for_label }}">{{ form.texto_corto.label }}</label>
+        {{ form.texto_corto }}
+        <small style="color: #999; display: block; margin-top: 5px;">{{ form.texto_corto.help_text }}</small>
+        {% if form.texto_corto.errors %}
+            <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.texto_corto.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.texto_largo.id_for_label }}">{{ form.texto_largo.label }}</label>
+        {{ form.texto_largo }}
+        <small style="color: #999; display: block; margin-top: 5px;">{{ form.texto_largo.help_text }}</small>
+        {% if form.texto_largo.errors %}
+            <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.texto_largo.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.orden.id_for_label }}">{{ form.orden.label }}</label>
+        {{ form.orden }}
+        <small style="color: #999; display: block; margin-top: 5px;">{{ form.orden.help_text }}</small>
+        {% if form.orden.errors %}
+            <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.orden.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+            {{ form.activo }}
+            <span style="margin-left: 10px;">{{ form.activo.label }}</span>
+        </label>
+        <small style="color: #999; display: block; margin-top: 5px; margin-left: 30px;">{{ form.activo.help_text }}</small>
+        {% if form.activo.errors %}
+            <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.activo.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <button type="submit" class="btn btn-primary">💾 Guardar</button>
+        <a href="{% url 'capacitacion:gestion_contenidos' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

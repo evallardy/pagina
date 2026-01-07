@@ -1,0 +1,26 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+{% block title %}Ubicaciones{% endblock %}
+{% block page_title %}Ubicaciones{% endblock %}
+{% block content %}
+<div style="margin-bottom: 20px;"><a href="{% url 'capacitacion:ubicacion_crear' %}" class="btn btn-primary">+ Agregar Ubicación</a></div>
+<table class="table">
+    <thead><tr><th>Nombre</th><th>Ciudad</th><th>País</th><th>Coordenadas</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+        {% for ubicacion in ubicaciones %}
+        <tr>
+            <td><strong>{{ ubicacion.nombre }}</strong></td>
+            <td>{{ ubicacion.ciudad }}</td>
+            <td>{{ ubicacion.pais }}</td>
+            <td>{{ ubicacion.latitud }}, {{ ubicacion.longitud }}</td>
+            <td>{% if ubicacion.activo %}<span style="color: #28a745;">✓ Activo</span>{% else %}<span style="color: #dc3545;">✗ Inactivo</span>{% endif %}</td>
+            <td>
+                <a href="{% url 'capacitacion:ubicacion_editar' ubicacion.pk %}" class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9em; margin-right: 5px;">Editar</a>
+                <a href="{% url 'capacitacion:ubicacion_eliminar' ubicacion.pk %}" class="btn btn-danger" style="padding: 5px 15px; font-size: 0.9em;">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align: center; color: #999; padding: 40px;"><div style="font-size: 3em; margin-bottom: 15px;">📍</div><p>No hay ubicaciones configuradas</p></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

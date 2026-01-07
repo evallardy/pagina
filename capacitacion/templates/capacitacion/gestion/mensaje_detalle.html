@@ -1,0 +1,20 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+{% block title %}Detalle del Mensaje{% endblock %}
+{% block page_title %}Mensaje de: {{ mensaje.nombre }}{% endblock %}
+{% block content %}
+<div style="background:#f8f9fa;padding:20px;border-radius:10px;margin-bottom:20px;">
+    <p><strong>De:</strong> {{ mensaje.nombre }}</p>
+    <p><strong>Email:</strong> <a href="mailto:{{ mensaje.email }}">{{ mensaje.email }}</a></p>
+    {% if mensaje.telefono %}<p><strong>Teléfono:</strong> {{ mensaje.telefono }}</p>{% endif %}
+    <p><strong>Asunto:</strong> {{ mensaje.asunto }}</p>
+    <p><strong>Fecha:</strong> {{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</p>
+</div>
+<div style="background:white;padding:25px;border-radius:10px;border-left:4px solid #1565c0;">
+    <h3 style="color:#1565c0;margin-bottom:15px;">Mensaje:</h3>
+    <p style="line-height:1.8;white-space:pre-wrap;">{{ mensaje.mensaje }}</p>
+</div>
+<div style="margin-top:30px;">
+    <a href="mailto:{{ mensaje.email }}?subject=Re: {{ mensaje.asunto }}" class="btn btn-primary">📧 Responder por Email</a>
+    <a href="{% url 'capacitacion:gestion_mensajes' %}" class="btn btn-secondary">Volver a Mensajes</a>
+</div>
+{% endblock %}

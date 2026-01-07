@@ -1,0 +1,15 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+{% block title %}{% if object %}Editar{% else %}Nueva{% endif %} Red Social{% endblock %}
+{% block page_title %}{% if object %}Editar{% else %}Nueva{% endif %} Red Social{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}
+    <div class="form-group"><label>{{ form.nombre.label }}</label>{{ form.nombre }}{% if form.nombre.errors %}<div style="color: #dc3545;">{{ form.nombre.errors }}</div>{% endif %}</div>
+    <div class="form-group"><label>{{ form.url.label }}</label>{{ form.url }}{% if form.url.errors %}<div style="color: #dc3545;">{{ form.url.errors }}</div>{% endif %}</div>
+    <div class="form-group"><label>{{ form.orden.label }}</label>{{ form.orden }}{% if form.orden.errors %}<div style="color: #dc3545;">{{ form.orden.errors }}</div>{% endif %}</div>
+    <div class="form-group"><label style="display: flex; align-items: center; cursor: pointer;">{{ form.activo }}<span style="margin-left: 10px;">{{ form.activo.label }}</span></label></div>
+    <div style="margin-top: 30px;">
+        <button type="submit" class="btn btn-primary">💾 Guardar</button>
+        <a href="{% url 'capacitacion:gestion_redes' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

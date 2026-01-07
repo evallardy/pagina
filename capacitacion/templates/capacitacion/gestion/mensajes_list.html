@@ -1,0 +1,22 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+{% block title %}Mensajes de Contacto{% endblock %}
+{% block page_title %}Mensajes de Contacto{% endblock %}
+{% block content %}
+<table class="table">
+    <thead><tr><th>Nombre</th><th>Email</th><th>Asunto</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+        {% for mensaje in mensajes %}
+        <tr style="{% if not mensaje.leido %}background:#f0f8ff;font-weight:600;{% endif %}">
+            <td>{{ mensaje.nombre }}</td>
+            <td>{{ mensaje.email }}</td>
+            <td>{{ mensaje.asunto }}</td>
+            <td>{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</td>
+            <td>{% if mensaje.leido %}<span style="color:#999;">✓ Leído</span>{% else %}<span style="color:#1565c0;">● Nuevo</span>{% endif %}</td>
+            <td><a href="{% url 'capacitacion:mensaje_detalle' mensaje.pk %}" class="btn btn-primary" style="padding:5px 15px;font-size:0.9em;">Ver</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align:center;color:#999;padding:40px;"><div style="font-size:3em;margin-bottom:15px;">✉️</div><p>No hay mensajes</p></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

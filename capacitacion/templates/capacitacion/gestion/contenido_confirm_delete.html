@@ -1,0 +1,21 @@
+{% extends 'capacitacion/gestion/base_gestion.html' %}
+
+{% block title %}Eliminar Contenido{% endblock %}
+{% block page_title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 40px 20px;">
+    <div style="font-size: 4em; margin-bottom: 20px;">⚠️</div>
+    <h2 style="color: #dc3545; margin-bottom: 20px;">¿Estás seguro de eliminar este contenido?</h2>
+    <p style="font-size: 1.1em; color: #666; margin-bottom: 30px;">
+        <strong>{{ object.titulo }}</strong>
+    </p>
+    <p style="color: #999; margin-bottom: 30px;">Esta acción no se puede deshacer.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger" style="margin-right: 10px;">Sí, Eliminar</button>
+        <a href="{% url 'capacitacion:gestion_contenidos' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
